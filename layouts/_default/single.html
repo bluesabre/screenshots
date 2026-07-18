@@ -1,0 +1,10 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ with .Description }}<p>{{ . }}</p>{{ end }}
+<ul>
+  <li><a href="{{ .Parent.RelPermalink }}">..</a></li>
+  {{ range .Resources.ByType "image" }}
+  <li><a href="{{ .RelPermalink }}">{{ .Name }}</a></li>
+  {{ end }}
+</ul>
+{{ end }}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="{{ site.LanguageCode | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} &middot; {{ end }}{{ site.Title }}</title>
+  {{ partial "head.html" . }}
+  <style>
+    html { background: #151515; color: #e6e6e6; }
+    body {
+      font-family: Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+    }
+    a { color: #6cc644; }
+    a:visited { color: #4a9c2a; }
+    h1 { font-size: 1.4rem; }
+    ul { list-style: none; padding-left: 0; }
+    li { padding: 0.15rem 0; }
+  </style>
+</head>
+<body>
+  {{ block "main" . }}{{ end }}
+</body>
+</html>

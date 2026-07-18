@@ -1,0 +1,12 @@
+baseURL = 'https://screenshots.bluesabre.org/'
+languageCode = 'en-us'
+title = 'screenshots.bluesabre.org'
+disableKinds = ['taxonomy', 'term']
+
+[params]
+  description = 'Screenshots of various Xfce and Xubuntu applications.'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
