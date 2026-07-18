@@ -1,13 +1,12 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
-{{ with .Description }}<p>{{ . }}</p>{{ end }}
-<ul>
-  {{ if not .IsHome }}<li><a href="{{ .Parent.RelPermalink }}">..</a></li>{{ end }}
+<h1 class="page-title">{{ .Title }}</h1>
+{{ with .Description }}<p class="page-description">{{ . }}</p>{{ end }}
+<ul class="plain-list">
   {{ range .Pages.ByTitle }}
   <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
   {{ end }}
   {{ range .Resources.ByType "image" }}
-  <li><a href="{{ .RelPermalink }}">{{ .Name }}</a></li>
+  <li><a class="is-image" href="{{ .RelPermalink }}">{{ .Name }}</a></li>
   {{ end }}
 </ul>
 {{ end }}

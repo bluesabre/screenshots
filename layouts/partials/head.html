@@ -1,5 +1,7 @@
-<meta name="theme-color" content="#151515">
-<meta name="msapplication-navbutton-color" content="#151515">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f5f3ee">
+<meta name="theme-color" content="#14181a" media="(prefers-color-scheme: dark)">
 <link rel="shortcut icon" type="image/x-icon" href="{{ "favicon.ico" | absURL }}">
 {{ with .Description | default site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
+<link rel="preload" href="{{ "fonts/Inter-Regular.woff2" | absURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/Inter-SemiBold.woff2" | absURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ "css/site.css" | absURL }}">
