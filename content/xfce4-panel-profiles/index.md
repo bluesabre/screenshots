@@ -2,7 +2,7 @@
 title: Xfce4 Panel Profiles
 layout: project
 description: ""
-icon: ""
+icon: icon.svg
 developer: ""
 developer_url: ""
 about: ""

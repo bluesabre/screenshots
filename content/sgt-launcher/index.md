@@ -2,7 +2,7 @@
 title: SGT Puzzles Collection
 layout: project
 description: ""
-icon: ""
+icon: icon.svg
 developer: ""
 developer_url: ""
 about: ""
