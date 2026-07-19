@@ -25,27 +25,10 @@
 {{ with .Params.featured_screenshots }}
   {{ with $.GetPage . }}{{ $galleryPage = . }}{{ end }}
 {{ end }}
-{{ $shots := slice }}
-{{ range $galleryPage.Params.resources }}
-  {{ $def := . }}
-  {{ with $galleryPage.Resources.GetMatch $def.src }}
-    {{ if eq .ResourceType "image" }}{{ $shots = $shots | append (dict "res" . "caption" $def.params.caption) }}{{ end }}
-  {{ end }}
-{{ end }}
-{{ if not $shots }}
-  {{ range $galleryPage.Resources.ByType "image" }}{{ $shots = $shots | append (dict "res" . "caption" "") }}{{ end }}
-{{ end }}
-{{ if $shots }}
+{{ if $galleryPage.Resources.ByType "image" }}
 <section aria-labelledby="screenshots-heading">
   <h2 id="screenshots-heading">Screenshots</h2>
-  <div class="filmstrip" role="list">
-    {{ range $shots }}
-    <figure class="shot" role="listitem">
-      <img src="{{ .res.RelPermalink }}" alt="{{ if .caption }}{{ .caption }}{{ else }}{{ $.Title }} screenshot{{ end }}">
-      {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
-    </figure>
-    {{ end }}
-  </div>
+  {{ partial "shots.html" (dict "page" $galleryPage "altFallback" .Title) }}
 </section>
 {{ end }}
 

@@ -1,9 +1,7 @@
 {{ define "main" }}
 <h1 class="page-title">{{ .Title }}</h1>
 {{ with .Description }}<p class="page-description">{{ . }}</p>{{ end }}
-<ul class="plain-list">
-  {{ range .Resources.ByType "image" }}
-  <li><a class="is-image" href="{{ .RelPermalink }}">{{ .Name }}</a></li>
-  {{ end }}
-</ul>
+{{ if .Resources.ByType "image" }}
+{{ partial "shots.html" (dict "page" . "altFallback" .Title) }}
+{{ end }}
 {{ end }}

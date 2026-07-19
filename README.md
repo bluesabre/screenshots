@@ -31,12 +31,34 @@ distrobox enter screenshots-bluesabre-org
 hugo server
 ```
 
+## Deployment
+
+The site deploys to [Cloudflare Pages](https://pages.cloudflare.com/) via
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on every push
+to `master`. The workflow needs these configured in the GitHub repo
+(Settings → Secrets and variables → Actions):
+
+- `CLOUDFLARE_API_TOKEN` (secret)
+- `CLOUDFLARE_ACCOUNT_ID` (variable)
+- `CLOUDFLARE_ZONE_ID` (variable) — used to purge the cache after deploy
+
+The Cloudflare Pages project name is `screenshots-bluesabre-org`; the custom
+domain (`screenshots.bluesabre.org`) is configured in the Cloudflare
+dashboard/DNS, not via a `CNAME` file in this repo.
+
+## Redirects
+
+Renamed or removed projects need a 301 in [`static/_redirects`](static/_redirects)
+(copied to the site root on build; Cloudflare Pages reads it automatically) —
+otherwise old AppData/AppStream references and bookmarks break. Add both the
+project page and any of its image paths that moved.
+
 ## Repository structure
 
 ```
 content/        Project pages and screenshots (Hugo page bundles)
 layouts/        Custom Hugo templates
-static/         Static assets (favicon, CNAME)
+static/         Static assets (favicon, fonts, css, _redirects)
 scripts/        Screenshot positioning scripts for Greybird
 hugo.toml       Site configuration
 ```
