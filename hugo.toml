@@ -1,10 +1,10 @@
-baseURL = 'https://screenshots.bluesabre.org/'
+baseURL = 'https://appstream.seand.xyz/'
 languageCode = 'en-us'
-title = 'screenshots.bluesabre.org'
+title = 'appstream.seand.xyz'
 disableKinds = ['taxonomy', 'term']
 
 [params]
-  description = 'Screenshots of various Xfce and Xubuntu applications.'
+  description = 'AppStream/AppData screenshots and metadata for Xfce and Linux desktop applications.'
 
 [markup]
   [markup.goldmark]

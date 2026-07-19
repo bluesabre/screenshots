@@ -1,13 +1,15 @@
-screenshots
-===========
+appstream.seand.xyz
+===================
 
-Screenshot repository for use with AppStream/AppData, built with [Hugo](https://gohugo.io/).
+A catalog of AppStream/AppData screenshots and metadata for Xfce and Linux
+desktop applications, built with [Hugo](https://gohugo.io/).
 
 Each project lives under `content/` as a page bundle (an `index.md`/`_index.md`
-alongside its screenshots). Image URLs mirror the old directory structure
-exactly (e.g. `https://screenshots.bluesabre.org/catfish/catfish.png`), since
-they're referenced directly from AppData files in other repositories — don't
-rename or move existing images without updating those references too.
+alongside its screenshots), named after its AppStream component ID (e.g.
+`content/org.xfce.catfish/`). Image URLs are directly referenced from AppData
+files in other repositories (e.g. `https://appstream.seand.xyz/org.xfce.catfish/1.0.2/catfish.png`)
+— don't rename or move existing images without adding a 301 in
+[`static/_redirects`](static/_redirects) first (see [Redirects](#redirects)).
 
 ## Running the site locally
 
@@ -42,9 +44,9 @@ to `master`. The workflow needs these configured in the GitHub repo
 - `CLOUDFLARE_ACCOUNT_ID` (variable)
 - `CLOUDFLARE_ZONE_ID` (variable) — used to purge the cache after deploy
 
-The Cloudflare Pages project name is `screenshots-bluesabre-org`; the custom
-domain (`screenshots.bluesabre.org`) is configured in the Cloudflare
-dashboard/DNS, not via a `CNAME` file in this repo.
+The Cloudflare Pages project name is `appstream-seand-xyz`; the custom domain
+(`appstream.seand.xyz`) is configured in the Cloudflare dashboard/DNS, not via
+a `CNAME` file in this repo.
 
 ## Redirects
 

@@ -36,7 +36,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: screenshots-bluesabre-org
+          projectName: appstream-seand-xyz
           directory: public
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
 
