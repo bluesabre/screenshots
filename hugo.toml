@@ -6,6 +6,7 @@ enableGitInfo = true
 
 [params]
   description = 'AppStream/AppData screenshots and metadata for Xfce and Linux desktop applications.'
+  homeTitle = 'AppStream Screenshots & Metadata'
 
 [markup]
   [markup.goldmark]
