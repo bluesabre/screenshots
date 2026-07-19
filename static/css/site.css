@@ -240,14 +240,18 @@ section h2 {
 }
 .carousel-frame {
   position: relative;
-}
-.carousel-frame img {
-  width: 100%;
-  display: block;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
   border-radius: 10px;
   border: 1px solid var(--rule);
   background: var(--surface-sunken);
   box-shadow: 0 1px 3px hsl(var(--shadow) / 0.08);
+}
+.carousel-frame img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 .carousel-slide figcaption {
   font-size: 0.9375rem;
