@@ -16,8 +16,6 @@ links:
     url: https://seand.xyz/projects/mugshot/
   - label: Issues
     url: https://github.com/bluesabre/mugshot/issues
-  - label: Translate
-    url: https://www.transifex.com/bluesabreorg/mugshot
   - label: AppData Source
     url: https://github.com/bluesabre/mugshot/blob/master/data/metainfo/mugshot.appdata.xml.in
 tags: []
