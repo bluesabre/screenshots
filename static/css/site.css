@@ -217,41 +217,39 @@ section h2 {
   margin: 0 0 1.1rem;
 }
 
-/* Screenshot filmstrip */
-.filmstrip {
+/* Screenshot carousel */
+.carousel-track {
   display: flex;
-  gap: 1.25rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding: 0.25rem 0 0.75rem;
-  margin: 0 -1.25rem;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  scrollbar-width: none;
 }
-.filmstrip::-webkit-scrollbar { height: 8px; }
-.filmstrip::-webkit-scrollbar-track { background: transparent; }
-.filmstrip::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 4px; }
+.carousel-track::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-track { scroll-behavior: smooth; }
+}
+.carousel-track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
 
-figure.shot {
+.carousel-slide {
   margin: 0;
-  flex: 0 0 auto;
-  width: min(560px, 78vw);
+  flex: 0 0 100%;
   scroll-snap-align: start;
 }
-figure.shot img {
+.carousel-frame {
+  position: relative;
+}
+.carousel-frame img {
   width: 100%;
   display: block;
   border-radius: 10px;
   border: 1px solid var(--rule);
   background: var(--surface-sunken);
   box-shadow: 0 1px 3px hsl(var(--shadow) / 0.08);
-  transition: transform 180ms ease, box-shadow 180ms ease;
 }
-figure.shot:hover img {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px hsl(var(--shadow) / 0.16);
-}
-figure.shot figcaption {
+.carousel-slide figcaption {
   font-size: 0.9375rem;
   color: var(--ink-muted);
   margin-top: 0.7rem;
@@ -264,6 +262,49 @@ figure.shot figcaption {
 }
 .shot-source:first-child {
   margin-left: 0;
+}
+
+.carousel-controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.6rem;
+  pointer-events: none;
+}
+.carousel-btn {
+  pointer-events: auto;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(10 12 13 / 0.55);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 150ms ease;
+}
+.carousel-btn:hover {
+  background: rgb(10 12 13 / 0.75);
+  text-decoration: none;
+}
+.carousel-counter {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  transform: translateX(-50%);
+  background: rgb(10 12 13 / 0.55);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.2rem 0.65rem;
+  border-radius: 100px;
+  font-variant-numeric: tabular-nums;
 }
 
 .prose { max-width: 65ch; }
