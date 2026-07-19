@@ -1,7 +1,11 @@
+# sgt-launcher was versioned (0.2.1)
+/sgt-launcher/sgt-launcher-01.png /sgt-launcher/0.2.1/sgt-launcher-01.png 301
+/sgt-launcher/sgt-launcher-02.png /sgt-launcher/0.2.1/sgt-launcher-02.png 301
+
+# xfce4-panel-profiles was versioned (1.0.4)
+/xfce4-panel-profiles/xfce4-panel-profiles.png /xfce4-panel-profiles/1.0.4/xfce4-panel-profiles.png 301
+
 # xfpanel-switch was renamed to xfce4-panel-profiles
 /xfpanel-switch /xfce4-panel-profiles/ 301
 /xfpanel-switch/ /xfce4-panel-profiles/ 301
 /xfpanel-switch/xfpanel-switch.png /xfce4-panel-profiles/1.0.4/xfce4-panel-profiles.png 301
-
-# xfce4-panel-profiles was versioned (1.0.4)
-/xfce4-panel-profiles/xfce4-panel-profiles.png /xfce4-panel-profiles/1.0.4/xfce4-panel-profiles.png 301
