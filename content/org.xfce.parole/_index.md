@@ -13,11 +13,9 @@ about: |
 features: []
 links:
   - label: Homepage
-    url: https://www.xfce.org/
-  - label: Issues
-    url: https://gitlab.xfce.org/apps/parole/-/issues
-  - label: Help
     url: https://docs.xfce.org/apps/parole/start
+  - label: Issues
+    url: https://gitlab.xfce.org/apps/parole/-/work_items
   - label: AppData Source
     url: https://gitlab.xfce.org/apps/parole/-/blob/master/data/metainfo/org.xfce.Parole.appdata.xml.in?ref_type=heads
 tags: []

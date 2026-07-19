@@ -11,11 +11,9 @@ about: |
 features: []
 links:
   - label: Homepage
-    url: https://docs.xfce.org/apps/catfish/start
+    url: https://seand.xyz/projects/catfish/
   - label: Issues
-    url: https://bugzilla.xfce.org
-  - label: Help
-    url: https://docs.xfce.org/apps/catfish/start
+    url: https://gitlab.xfce.org/apps/catfish/-/work_items
   - label: AppData Source
     url: https://gitlab.xfce.org/apps/catfish/-/blob/master/data/metainfo/catfish.appdata.xml.in?ref_type=heads
 tags: []

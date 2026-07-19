@@ -13,11 +13,9 @@ about: |
 features: []
 links:
   - label: Homepage
-    url: https://github.com/bluesabre/sgt-launcher
+    url: https://seand.xyz/projects/sgt-launcher/
   - label: Issues
     url: https://github.com/bluesabre/sgt-launcher/issues
-  - label: Donate
-    url: https://seand.xyz/donate
   - label: Translate
     url: https://www.transifex.com/bluesabreorg/sgt-puzzles-collection/
   - label: AppData Source

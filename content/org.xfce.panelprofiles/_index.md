@@ -13,9 +13,7 @@ links:
   - label: Homepage
     url: https://docs.xfce.org/apps/xfce4-panel-profiles/start
   - label: Issues
-    url: https://gitlab.xfce.org/apps/xfce4-panel-profiles/
-  - label: Contact
-    url: https://docs.xfce.org/contribute/dev/start#communication_with_the_xfce_development_team
+    url: https://gitlab.xfce.org/apps/xfce4-panel-profiles/-/work_items
   - label: AppData Source
     url: https://gitlab.xfce.org/apps/xfce4-panel-profiles/-/blob/master/data/metainfo/org.xfce.PanelProfiles.appdata.xml.in?ref_type=heads
 tags: []

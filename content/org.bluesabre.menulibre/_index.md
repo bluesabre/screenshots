@@ -15,9 +15,7 @@ features:
   - Easily rearrange menu items to suit your needs
 links:
   - label: Homepage
-    url: https://github.com/bluesabre/menulibre
-  - label: Help
-    url: https://github.com/bluesabre/menulibre/wiki
+    url: https://seand.xyz/projects/menulibre/
   - label: Issues
     url: https://github.com/bluesabre/menulibre/issues
   - label: AppData Source

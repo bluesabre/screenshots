@@ -13,11 +13,9 @@ features:
   - Set account details stored in /etc/passwd (usable with the finger command) and optionally synchronize with their LibreOffice contact information
 links:
   - label: Homepage
-    url: https://github.com/bluesabre/mugshot
+    url: https://seand.xyz/projects/mugshot/
   - label: Issues
     url: https://github.com/bluesabre/mugshot/issues
-  - label: Help
-    url: https://github.com/bluesabre/mugshot/wiki
   - label: Translate
     url: https://www.transifex.com/bluesabreorg/mugshot
   - label: AppData Source
