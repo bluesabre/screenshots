@@ -1,0 +1,42 @@
+# Project paths were renamed to their AppStream component IDs.
+# Specific legacy-flat-file overrides must stay above each project's
+# splat rule below, since Cloudflare Pages uses first-match-wins.
+
+# catfish -> org.xfce.catfish
+/catfish/catfish.png /org.xfce.catfish/1.0.2/catfish.png 301
+/catfish/catfish-filters.png /org.xfce.catfish/1.0.2/catfish-filters.png 301
+/catfish /org.xfce.catfish/ 301
+/catfish/* /org.xfce.catfish/:splat 301
+
+# menulibre -> org.bluesabre.menulibre
+/menulibre /org.bluesabre.menulibre/ 301
+/menulibre/* /org.bluesabre.menulibre/:splat 301
+
+# mugshot -> org.bluesabre.mugshot
+/mugshot/mugshot.png /org.bluesabre.mugshot/0.2.4/mugshot.png 301
+/mugshot/mugshot-pidgin-sync.png /org.bluesabre.mugshot/0.2.4/mugshot-pidgin-sync.png 301
+/mugshot /org.bluesabre.mugshot/ 301
+/mugshot/* /org.bluesabre.mugshot/:splat 301
+
+# parole -> org.xfce.parole
+/parole/parole-01.png /org.xfce.parole/0.9.0/parole-01.png 301
+/parole/parole-02.png /org.xfce.parole/0.9.0/parole-02.png 301
+/parole/parole-03.png /org.xfce.parole/0.9.0/parole-03.png 301
+/parole /org.xfce.parole/ 301
+/parole/* /org.xfce.parole/:splat 301
+
+# sgt-launcher -> org.bluesabre.sgtlauncher
+/sgt-launcher/sgt-launcher-01.png /org.bluesabre.sgtlauncher/0.2.1/sgt-launcher-01.png 301
+/sgt-launcher/sgt-launcher-02.png /org.bluesabre.sgtlauncher/0.2.1/sgt-launcher-02.png 301
+/sgt-launcher /org.bluesabre.sgtlauncher/ 301
+/sgt-launcher/* /org.bluesabre.sgtlauncher/:splat 301
+
+# xfce4-panel-profiles -> org.xfce.panelprofiles
+/xfce4-panel-profiles/xfce4-panel-profiles.png /org.xfce.panelprofiles/1.0.4/xfce4-panel-profiles.png 301
+/xfce4-panel-profiles /org.xfce.panelprofiles/ 301
+/xfce4-panel-profiles/* /org.xfce.panelprofiles/:splat 301
+
+# xfpanel-switch was renamed to xfce4-panel-profiles, now org.xfce.panelprofiles
+/xfpanel-switch /org.xfce.panelprofiles/ 301
+/xfpanel-switch/ /org.xfce.panelprofiles/ 301
+/xfpanel-switch/xfpanel-switch.png /org.xfce.panelprofiles/1.0.4/xfce4-panel-profiles.png 301

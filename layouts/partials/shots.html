@@ -1,0 +1,38 @@
+{{ $galleryPage := .page }}
+{{ $altFallback := .altFallback }}
+{{ $shots := slice }}
+{{ range $galleryPage.Params.resources }}
+  {{ $def := . }}
+  {{ with $galleryPage.Resources.GetMatch $def.src }}
+    {{ if eq .ResourceType "image" }}{{ $shots = $shots | append (dict "res" . "caption" $def.params.caption "source" $def.params.source) }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ if not $shots }}
+  {{ range $galleryPage.Resources.ByType "image" }}{{ $shots = $shots | append (dict "res" . "caption" "" "source" "") }}{{ end }}
+{{ end }}
+{{ $total := len $shots }}
+{{ $slug := $galleryPage.RelPermalink | anchorize }}
+<div class="carousel-track"{{ if gt $total 1 }} tabindex="0"{{ end }} role="group" aria-label="Screenshots">
+  {{ range $i, $shot := $shots }}
+  {{ $prevIdx := mod (add (sub $i 1) $total) $total }}
+  {{ $nextIdx := mod (add $i 1) $total }}
+  <figure class="carousel-slide" id="{{ $slug }}-{{ $i }}">
+    <div class="carousel-frame">
+      <img src="{{ $shot.res.RelPermalink }}" alt="{{ if $shot.caption }}{{ $shot.caption }}{{ else }}{{ $altFallback }} screenshot{{ end }}">
+      {{ if gt $total 1 }}
+      <div class="carousel-controls">
+        <a class="carousel-btn carousel-prev" href="#{{ $slug }}-{{ $prevIdx }}" aria-label="Previous screenshot ({{ add $prevIdx 1 }} of {{ $total }})"><span aria-hidden="true">&#8249;</span></a>
+        <span class="carousel-counter">{{ add $i 1 }} / {{ $total }}</span>
+        <a class="carousel-btn carousel-next" href="#{{ $slug }}-{{ $nextIdx }}" aria-label="Next screenshot ({{ add $nextIdx 1 }} of {{ $total }})"><span aria-hidden="true">&#8250;</span></a>
+      </div>
+      {{ end }}
+    </div>
+    {{ if or $shot.caption $shot.source }}
+    <figcaption>
+      {{ with $shot.caption }}{{ . }}{{ end }}
+      {{ with $shot.source }}<a class="shot-source" href="{{ . }}" target="_blank" rel="noopener">Source<span class="visually-hidden"> for this screenshot</span></a>{{ end }}
+    </figcaption>
+    {{ end }}
+  </figure>
+  {{ end }}
+</div>

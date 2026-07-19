@@ -1,0 +1,22 @@
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+{{ with .Description }}<p class="page-description">{{ . }}</p>{{ end }}
+<div class="project-grid">
+  {{ range .Pages.ByTitle }}
+  {{ $page := . }}
+  {{ $icon := "" }}
+  {{ with $page.Params.icon }}{{ with $page.Resources.Get . }}{{ $icon = . }}{{ end }}{{ end }}
+  <a class="project-card" href="{{ $page.RelPermalink }}">
+    {{ with $icon }}
+    <span class="project-card-icon"><img src="{{ .RelPermalink }}" alt=""></span>
+    {{ else }}
+    <span class="project-card-icon project-card-icon--placeholder" aria-hidden="true">{{ substr $page.Title 0 1 }}</span>
+    {{ end }}
+    <span class="project-card-body">
+      <span class="project-card-title">{{ $page.Title }}</span>
+      {{ with $page.Description }}<span class="project-card-desc">{{ . }}</span>{{ end }}
+    </span>
+  </a>
+  {{ end }}
+</div>
+{{ end }}

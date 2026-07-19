@@ -1,0 +1,82 @@
+{{ define "main" }}
+{{ $icon := "" }}
+{{ with .Params.icon }}{{ with $.Resources.Get . }}{{ $icon = . }}{{ end }}{{ end }}
+
+<div class="app-header">
+  {{ with $icon }}
+  <div class="app-icon">
+    <img src="{{ .RelPermalink }}" alt="">
+  </div>
+  {{ end }}
+  <div>
+    <h1 class="app-title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="app-summary">{{ . }}</p>{{ end }}
+    {{ with .Params.developer }}
+    <p class="app-byline">Developed by
+      {{ with $.Params.developer_url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $.Params.developer }}</a>{{ else }}{{ . }}{{ end }}
+    </p>
+    {{ end }}
+  </div>
+</div>
+
+<hr class="rule">
+
+{{ $galleryPage := . }}
+{{ with .Params.featured_screenshots }}
+  {{ with $.GetPage . }}{{ $galleryPage = . }}{{ end }}
+{{ end }}
+{{ if $galleryPage.Resources.ByType "image" }}
+<section aria-labelledby="screenshots-heading">
+  <h2 id="screenshots-heading">Screenshots</h2>
+  {{ partial "shots.html" (dict "page" $galleryPage "altFallback" .Title) }}
+</section>
+{{ end }}
+
+{{ if or .Params.about .Params.features }}
+<section aria-labelledby="about-heading">
+  <h2 id="about-heading">About</h2>
+  {{ with .Params.about }}
+  <div class="prose">
+    {{ range split . "\n\n" }}<p>{{ . }}</p>{{ end }}
+  </div>
+  {{ end }}
+  {{ with .Params.features }}
+  <ul class="features">
+    {{ range . }}<li>{{ . }}</li>{{ end }}
+  </ul>
+  {{ end }}
+</section>
+{{ end }}
+
+{{ if .Pages }}
+<section aria-labelledby="more-heading">
+  <h2 id="more-heading">More Screenshots</h2>
+  <ul class="plain-list">
+    {{ range .Pages.ByTitle }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+
+{{ if or .Params.links .Params.tags }}
+<section aria-labelledby="links-heading">
+  <h2 id="links-heading">Links</h2>
+  {{ with .Params.links }}
+  <ul class="links">
+    {{ range . }}
+    <li>
+      <span class="link-label">{{ .label }}</span>
+      <a href="{{ .url }}" target="_blank" rel="noopener">{{ .url | replaceRE "^https?://" "" }}</a>
+    </li>
+    {{ end }}
+  </ul>
+  {{ end }}
+  {{ with .Params.tags }}
+  <div class="tags" aria-label="Tags">
+    {{ range . }}<span>{{ . }}</span>{{ end }}
+  </div>
+  {{ end }}
+</section>
+{{ end }}
+{{ end }}
