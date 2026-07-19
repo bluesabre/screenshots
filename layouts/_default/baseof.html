@@ -9,7 +9,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
   {{ partial "breadcrumb.html" . }}
-  <main id="main">
+  <main id="main"{{ if .IsHome }} class="main-wide"{{ end }}>
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
