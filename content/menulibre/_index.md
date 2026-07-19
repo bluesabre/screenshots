@@ -20,6 +20,8 @@ links:
     url: https://github.com/bluesabre/menulibre/wiki
   - label: Issues
     url: https://github.com/bluesabre/menulibre/issues
+  - label: AppData Source
+    url: https://github.com/bluesabre/menulibre/blob/master/data/metainfo/menulibre.appdata.xml.in
 tags:
   - menu
   - desktop-entry
